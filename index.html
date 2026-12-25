@@ -2,198 +2,223 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#174c37">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#145b43">
 <title>Carry and Care | Bag Return Network</title>
 <style>
-:root{--green:#174c37;--green2:#26734e;--mint:#eaf4ed;--cream:#faf9f2;--ink:#24332a;--muted:#718078;--orange:#e7a33e;--red:#b84d42;--line:#dce7dd;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,"Noto Sans Bengali",sans-serif}
-header{background:var(--green);color:#fff;padding:18px max(18px,calc((100vw - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border:2px solid #c5dfc8;border-radius:14px;display:grid;place-items:center;font-size:23px}.brand h1{font-size:20px;margin:0}.brand p{margin:2px 0 0;color:#d3e8d8;font-size:12px}
-.pill{background:#2c694c;border:1px solid #6c9b7c;border-radius:999px;padding:7px 12px;font-size:12px}
-main{max-width:1120px;margin:22px auto;padding:0 16px 40px}
-.hero{background:linear-gradient(120deg,#e9f3e9,#fff);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:center}
-.hero h2{color:var(--green);font-size:clamp(23px,4vw,34px);margin:0 0 8px}.hero p{margin:0;color:#53645a;line-height:1.6}.hero-stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}.hero-stat strong{display:block;color:var(--green);font-size:30px}.hero-stat span{font-size:12px;color:var(--muted)}
-nav{display:flex;gap:8px;overflow:auto;margin:18px 0;padding-bottom:4px}
-nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--green);padding:10px 14px;border-radius:999px;font-weight:650;cursor:pointer}
-nav button.active{background:var(--green);color:#fff;border-color:var(--green)}
-.panel{display:none}.panel.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 18px #174c370b}
-.card h3{margin:0 0 12px;color:var(--green);font-size:18px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
-label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}
-input,select{width:100%;padding:12px;border:1px solid #cbd9ce;border-radius:11px;background:#fff;color:var(--ink);font:inherit}
-button.primary,button.secondary,button.danger{border:0;border-radius:11px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer}
-.primary{background:var(--green2);color:#fff}.secondary{background:var(--mint);color:var(--green);border:1px solid #c9dfce!important}.danger{background:#fff0ed;color:var(--red);border:1px solid #f0c9c3!important}
-button:disabled{opacity:.45;cursor:not-allowed}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.notice{padding:12px 14px;border-radius:12px;background:#fff7e8;border:1px solid #f1dfb8;color:#71521d;font-size:13px;line-height:1.5;margin-top:12px}
-.success{background:#edf8ef;border-color:#cbe5d0;color:#245d37}
-.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
-.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px}.stat b{display:block;font-size:24px;color:var(--green)}.stat span{font-size:12px;color:var(--muted)}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #e8eee9}th{color:var(--green);background:#f4f8f3}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:13px}
-.qrlist{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.qrbox{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}.qrbox canvas,.qrbox img{margin:auto;display:block;max-width:100%}.qrbox b{display:block;margin:8px 0 2px;color:var(--green)}
-#reader{width:100%;min-height:240px;border-radius:14px;overflow:hidden;background:#f0f3ef;border:1px dashed #9bb4a0;display:grid;place-items:center}
-#reader video{width:100%;height:auto}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
-.badge{display:inline-block;border-radius:999px;padding:4px 8px;font-size:11px;background:#edf5ee;color:var(--green)}
-.badge.warn{background:#fff3df;color:#8a5c17}.badge.red{background:#fff0ed;color:#a33d34}
-.empty{padding:20px;text-align:center;color:var(--muted)}
-.small{font-size:11px;color:var(--muted)}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.statgrid{grid-template-columns:repeat(2,1fr)}.qrlist{grid-template-columns:repeat(2,1fr)}header{padding:14px 16px}}
+:root{--green:#145b43;--green2:#23795b;--mint:#eaf5ef;--cream:#fbfcf6;--ink:#18352a;--muted:#687b72;--line:#dce8e0;--gold:#e7b94e;--red:#b83c3c;--shadow:0 8px 26px rgba(23,67,48,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:var(--green);color:white;padding:14px max(16px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border:1px solid #8db9a2;border-radius:12px;display:grid;place-items:center;font-size:23px}.brand strong{display:block;letter-spacing:.04em}.brand small{color:#c9e1d4}
+main{max-width:1120px;margin:auto;padding:22px 16px 44px}.hero{background:linear-gradient(120deg,#eaf5ef,#fff);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;grid-template-columns:1.5fr .7fr;gap:16px;align-items:center}.hero h1{font-size:clamp(24px,4vw,34px);margin:0 0 8px;color:var(--green)}.hero p{margin:0;color:var(--muted);line-height:1.65}.hero-stat{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}.hero-stat b{font-size:30px;color:var(--green);display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}.stat,.panel,.card{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:14px}.stat b{font-size:24px;color:var(--green);display:block}.stat span{font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 12px;margin:6px 0}.tab{border:1px solid var(--line);background:white;border-radius:999px;padding:10px 14px;white-space:nowrap;color:var(--ink);font-weight:650;cursor:pointer}.tab.active{background:var(--green);color:white;border-color:var(--green)}
+.view{display:none}.view.active{display:block}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{padding:18px}.panel h2{font-size:18px;margin:0 0 12px;color:var(--green)}.hint{font-size:13px;color:var(--muted);line-height:1.55;margin:8px 0 12px}
+label{display:block;font-size:13px;font-weight:650;margin:11px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #d7e3db;border-radius:11px;background:#fff;color:var(--ink);font:inherit;min-height:44px}input:focus,select:focus{outline:2px solid #a7d4ba;border-color:var(--green2)}
+button{font:inherit}.btn{border:0;border-radius:11px;background:var(--green2);color:white;padding:11px 15px;font-weight:700;cursor:pointer}.btn:hover{filter:brightness(.96)}.btn.secondary{background:#eef5f0;color:var(--green)}.btn.danger{background:#fff0ef;color:var(--red)}.btn.gold{background:#f4c85d;color:#3c3215}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.scanner-box{min-height:180px;border:1px dashed #b9d0c1;border-radius:14px;background:#f3f7f3;display:grid;place-items:center;overflow:hidden;color:var(--muted);text-align:center;padding:12px}
+#reader{width:100%;max-width:440px;margin:auto}#reader video{border-radius:10px}
+.notice{background:#fff8e7;border:1px solid #f1dfad;border-radius:12px;padding:11px 13px;font-size:13px;color:#66501c;line-height:1.55;margin-top:12px}
+.good{background:#eaf6ee;border-color:#c9e4d1;color:#205b39}.bad{background:#fff0ef;border-color:#f0c9c6;color:#87302b}
+.result{border:1px solid var(--line);border-radius:13px;padding:13px;margin-top:12px;background:#fbfdfb}.result strong{color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f1f7f3;color:var(--green)}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px}
+.pill{display:inline-block;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:750;background:#eaf5ef;color:#1b6546}.pill.warn{background:#fff3d7;color:#79520b}.pill.red{background:#ffe9e7;color:#963b35}
+.qr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:12px}.qr-card{border:1px solid var(--line);border-radius:13px;padding:12px;text-align:center;break-inside:avoid}.qr-card canvas,.qr-card img{margin:8px auto;max-width:130px}.qr-card b{display:block;color:var(--green)}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
+.modal-note{font-size:12px;color:var(--muted)}
+@media(max-width:720px){main{padding:14px 12px 32px}.hero{grid-template-columns:1fr;padding:18px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:11px}.stat b{font-size:21px}.grid2{grid-template-columns:1fr}.panel{padding:15px}header{padding:11px 13px}}
+@media print{header,.tabs,.no-print,footer{display:none!important}body{background:white}.view{display:block!important}.panel,.stat{box-shadow:none;break-inside:avoid}.qr-grid{grid-template-columns:repeat(3,1fr)}}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 </head>
 <body>
 <header>
- <div class="brand"><div class="logo">♻</div><div><h1>CARRY AND CARE</h1><p>Reusable Bag Return Network • Demo Website</p></div></div>
- <span class="pill">চট্টগ্রাম পাইলট ডেমো</span>
+ <div class="brand"><div class="logo">♻</div><div><strong>CARRY AND CARE</strong><small>Reusable Bag Return Network • Demo</small></div></div>
+ <span class="pill" style="background:#d5eee0;color:#145b43">চট্টগ্রাম পাইলট ডেমো</span>
 </header>
 <main>
 <section class="hero">
- <div><h2>একটি ব্যাগ, বহুবার ব্যবহার।</h2><p>স্থানীয় মুদি দোকানগুলোকে যুক্ত করে পুনর্ব্যবহারযোগ্য ব্যাগ নেওয়া, QR দিয়ে ব্যাগ শনাক্ত করা এবং যেকোনো অংশগ্রহণকারী দোকানে ফেরত দেওয়ার একটি পরীক্ষামূলক ব্যবস্থা।</p></div>
- <div class="hero-stat"><strong id="heroReuse">0</strong><span>মোট সফল ফেরত (ডেমো রেকর্ড)</span></div>
+ <div><h1>একটি ব্যাগ, বহুবার ব্যবহার।</h1><p>স্থানীয় মুদি দোকানগুলোকে যুক্ত করে পুনর্ব্যবহারযোগ্য ব্যাগ নেওয়া, QR দিয়ে ব্যাগ শনাক্ত করা এবং যেকোনো অংশগ্রহণকারী দোকানে ফেরত দেওয়ার পরীক্ষামূলক ব্যবস্থা।</p></div>
+ <div class="hero-stat"><b id="heroReturns">০</b><span>মোট সফল ফেরত</span></div>
 </section>
-<div class="statgrid">
- <div class="stat"><b id="statTotal">0</b><span>মোট ব্যাগ</span></div>
- <div class="stat"><b id="statOut">0</b><span>ক্রেতার কাছে আছে</span></div>
- <div class="stat"><b id="statReady">0</b><span>ব্যবহারের জন্য প্রস্তুত</span></div>
- <div class="stat"><b id="statDeposit">৳0</b><span>বর্তমানে জামানত বাইরে</span></div>
-</div>
-<nav>
- <button class="active" data-tab="scan">QR স্ক্যান</button>
- <button data-tab="issue">ব্যাগ দেওয়া</button>
- <button data-tab="return">ব্যাগ ফেরত</button>
- <button data-tab="bags">ব্যাগ ও QR</button>
- <button data-tab="ledger">লেনদেন</button>
- <button data-tab="about">নিয়ম ও তথ্য</button>
+<section class="stats">
+ <div class="stat"><b id="totalBags">০</b><span>মোট ব্যাগ</span></div>
+ <div class="stat"><b id="withCustomer">০</b><span>ক্রেতার কাছে আছে</span></div>
+ <div class="stat"><b id="readyBags">০</b><span>ব্যবহারের জন্য প্রস্তুত</span></div>
+ <div class="stat"><b id="depositOut">৳০</b><span>জামানত বাইরে</span></div>
+</section>
+<nav class="tabs no-print">
+ <button class="tab active" data-view="scan">QR স্ক্যান</button>
+ <button class="tab" data-view="issue">ব্যাগ দেওয়া</button>
+ <button class="tab" data-view="return">ব্যাগ ফেরত</button>
+ <button class="tab" data-view="bags">ব্যাগ ও QR</button>
+ <button class="tab" data-view="ledger">লেনদেন</button>
+ <button class="tab" data-view="rules">নিয়ম ও তথ্য</button>
 </nav>
 
-<section id="scan" class="panel active">
- <div class="grid">
-  <div class="card"><h3>📷 ব্যাগের QR কোড স্ক্যান করুন</h3><p class="muted">ব্যাগের QR কোড ক্যামেরার সামনে ধরুন। ক্যামেরা ব্যবহারের জন্য ওয়েবসাইটটি HTTPS ঠিকানায় খুলতে হবে এবং অনুমতি দিতে হবে।</p>
-   <div id="reader"><span class="muted">স্ক্যানার চালু করতে নিচের বাটনে চাপ দিন</span></div>
-   <div class="actions"><button class="primary" id="startScan">ক্যামেরা চালু করুন</button><button class="secondary" id="stopScan" disabled>বন্ধ করুন</button></div>
-   <p class="small" id="cameraStatus">ক্যামেরা না চললে QR ID হাতে লিখে দিন।</p>
+<section id="scan" class="view active">
+ <div class="grid2">
+  <div class="panel">
+   <h2>📷 ব্যাগের QR কোড স্ক্যান করুন</h2>
+   <p class="hint">ক্যামেরা চালু করে ব্যাগের QR কোড ধরুন। প্রথমবার ব্রাউজার ক্যামেরার অনুমতি চাইতে পারে।</p>
+   <div class="scanner-box"><div id="reader">স্ক্যানার চালু করতে নিচের বাটনে চাপ দিন</div></div>
+   <div class="actions no-print"><button class="btn" id="startScan">ক্যামেরা চালু করুন</button><button class="btn secondary" id="stopScan" disabled>বন্ধ করুন</button></div>
+   <p class="hint">ক্যামেরা কাজ না করলে QR ID হাতে লিখে খুঁজুন।</p>
   </div>
-  <div class="card"><h3>⌨️ QR ID দিয়ে খুঁজুন</h3><label for="manualId">ব্যাগ ID</label><input id="manualId" placeholder="যেমন: CC-001">
-   <div class="actions"><button class="primary" id="manualFind">ব্যাগ দেখুন</button></div>
-   <div id="scanResult" class="notice">স্ক্যান বা ID দেওয়ার পর ব্যাগের বর্তমান অবস্থা এখানে দেখাবে।</div>
+  <div class="panel">
+   <h2>⌨️ QR ID দিয়ে খুঁজুন</h2>
+   <label for="lookupId">ব্যাগ ID</label><input id="lookupId" placeholder="যেমন: CC-001">
+   <div class="actions"><button class="btn" id="lookupBtn">ব্যাগ দেখুন</button></div>
+   <div id="lookupResult" class="result">স্ক্যান বা ID দেওয়ার পর ব্যাগের বর্তমান অবস্থা এখানে দেখাবে।</div>
   </div>
  </div>
 </section>
 
-<section id="issue" class="panel">
- <div class="grid">
-  <div class="card"><h3>🛍️ ক্রেতাকে ব্যাগ দিন</h3><p class="muted">নতুন ব্যাগ দেওয়ার সময় ব্যাগের QR ID, দোকান ও জামানতের তথ্য রেকর্ড করুন।</p>
-   <label>ব্যাগ ID</label><input id="issueBag" placeholder="CC-001">
-   <label>দোকান</label><select id="issueStore"></select>
-   <label>ক্রেতার নাম (ঐচ্ছিক)</label><input id="issueCustomer" placeholder="নাম বা সংক্ষিপ্ত পরিচিতি">
-   <label>জামানত (টাকা)</label><input id="issueDeposit" type="number" min="0" value="50">
-   <div class="actions"><button class="primary" id="issueBtn">ব্যাগ দেওয়া নিশ্চিত করুন</button></div>
-   <div id="issueMsg" class="notice">প্রস্তাবিত জামানত: ৳৫০। পাইলট পরীক্ষায় দোকান ও ক্রেতার মতামত নিয়ে পরিমাণ চূড়ান্ত করতে হবে।</div>
+<section id="issue" class="view">
+ <div class="panel">
+  <h2>🛍️ ক্রেতাকে ব্যাগ দিন</h2><p class="hint">ব্যাগ দেওয়ার সময় QR ID, দোকান ও জামানতের তথ্য রেকর্ড করুন।</p>
+  <div class="grid2">
+   <div><label for="issueId">ব্যাগ ID</label><input id="issueId" placeholder="CC-001">
+    <label for="issueShop">যে দোকান ব্যাগ দিচ্ছে</label><input id="issueShop" list="shops" placeholder="দোকানের নাম">
+    <datalist id="shops"><option value="দোকান ১ - চট্টগ্রাম"><option value="দোকান ২ - চট্টগ্রাম"><option value="দোকান ৩ - চট্টগ্রাম"></datalist>
+   </div>
+   <div><label for="customerName">ক্রেতার নাম (ঐচ্ছিক)</label><input id="customerName" placeholder="নাম লিখুন">
+    <label for="depositAmount">জামানত (টাকা)</label><input id="depositAmount" type="number" min="1" value="50">
+   </div>
   </div>
-  <div class="card"><h3>কীভাবে কাজ করবে?</h3><ol class="muted"><li>ব্যাগের QR স্ক্যান করে ID শনাক্ত করুন।</li><li>দোকান ও জামানতের পরিমাণ নির্বাচন করুন।</li><li>ক্রেতাকে ব্যাগ দিন এবং রেকর্ড সংরক্ষণ করুন।</li><li>ক্রেতা চাইলে ব্যাগ নিজের কাছে রেখে আবার ব্যবহার করতে পারবেন।</li></ol><div class="notice">ফেরত দেওয়া বাধ্যতামূলক নয়। ব্যাগ ফেরত দিলে সম্পূর্ণ জামানত ফেরত দেওয়া হবে—নিচের নিয়ম অনুযায়ী।</div></div>
+  <div class="actions"><button class="btn" id="issueBtn">ব্যাগ দেওয়া নিশ্চিত করুন</button></div>
+  <div class="notice">প্রস্তাবিত জামানত ৳৫০—এটি পরীক্ষামূলক পরিমাণ। বাস্তব পাইলটের আগে দোকান ও ক্রেতাদের মতামত নিয়ে চূড়ান্ত করতে হবে।</div>
+  <div id="issueMessage" aria-live="polite"></div>
  </div>
 </section>
 
-<section id="return" class="panel">
- <div class="grid">
-  <div class="card"><h3>↩️ ব্যাগ ফেরত নিন</h3><p class="muted">যেকোনো অংশগ্রহণকারী দোকানে ব্যাগ ফেরত নেওয়ার ডেমো।</p>
-   <label>ব্যাগ ID</label><input id="returnBag" placeholder="CC-001">
-   <label>যে দোকানে ফেরত দেওয়া হচ্ছে</label><select id="returnStore"></select>
-   <label>ব্যাগের অবস্থা</label><select id="returnCondition"><option value="good">ভালো / পুনরায় ব্যবহারযোগ্য</option><option value="repair">স্বাভাবিক ব্যবহারে ছেঁড়া — মেরামত প্রয়োজন</option><option value="retire">ব্যবহারের অনুপযোগী — বাদ দিতে হবে</option></select>
-   <div class="actions"><button class="primary" id="returnBtn">ফেরত ও জামানত রেকর্ড করুন</button></div>
-   <div id="returnMsg" class="notice">স্বাভাবিক ব্যবহারে ব্যাগ ছিঁড়ে গেলে ক্রেতার জামানত কাটা হবে না। সম্পূর্ণ জামানত ফেরত দিয়ে ব্যাগটি মেরামত/পরীক্ষার জন্য আলাদা করুন।</div>
+<section id="return" class="view">
+ <div class="panel">
+  <h2>↩️ ব্যাগ ফেরত নিন</h2><p class="hint">যেকোনো অংশগ্রহণকারী দোকানে ব্যাগ ফেরত নেওয়ার রেকর্ড তৈরি করুন।</p>
+  <div class="grid2">
+   <div><label for="returnId">ব্যাগ ID</label><input id="returnId" placeholder="CC-001">
+    <label for="returnShop">যে দোকানে ফেরত দেওয়া হচ্ছে</label><input id="returnShop" list="shops" placeholder="দোকানের নাম"></div>
+   <div><label for="bagCondition">ব্যাগের অবস্থা</label><select id="bagCondition"><option value="good">ভালো / পুনরায় ব্যবহারযোগ্য</option><option value="repair">স্বাভাবিক ব্যবহারে ছেঁড়া — মেরামত প্রয়োজন</option><option value="retire">ব্যবহারের অনুপযোগী — বাদ দিতে হবে</option></select>
+    <div class="notice good">নীতিমালা: ফেরত গ্রহণ করলে সম্পূর্ণ জামানত ফেরত। স্বাভাবিক ব্যবহারে ছেঁড়া ব্যাগেও জামানত কাটা হবে না।</div>
+   </div>
   </div>
-  <div class="card"><h3>জামানত ফেরতের নীতি</h3><ul class="muted"><li>ভালো ব্যাগ ফেরত: সম্পূর্ণ জামানত ফেরত।</li><li>স্বাভাবিক ব্যবহারে ছেঁড়া: সম্পূর্ণ জামানত ফেরত; ব্যাগ মেরামত হবে।</li><li>ব্যবহারের অনুপযোগী: পাইলট নীতিতে সম্পূর্ণ জামানত ফেরত; ব্যাগ বাদ/রিসাইকেল প্রক্রিয়ায় যাবে।</li><li>ইচ্ছাকৃত ক্ষতি বা হারিয়ে গেলে কী হবে, তা বাস্তব পাইলটের আগে লিখিতভাবে জানাতে হবে।</li></ul><div class="notice success">এই ডেমোতে গ্রাহক-বান্ধব নীতি দেখানো হয়েছে: ফেরত নেওয়া হলে জামানত সম্পূর্ণ ফেরত।</div></div>
+  <div class="actions"><button class="btn" id="returnBtn">ফেরত ও জামানত রেকর্ড করুন</button></div>
+  <div id="returnMessage" aria-live="polite"></div>
  </div>
 </section>
 
-<section id="bags" class="panel">
- <div class="card"><h3>🏷️ ব্যাগের তালিকা ও QR কোড</h3><p class="muted">প্রতিটি ব্যাগের আলাদা QR কোড আছে। প্রিন্ট করে ডেমো ব্যাগে লাগাতে পারবেন। নতুন ব্যাগ ID যোগ করলেও QR তৈরি হবে।</p>
-  <div class="actions"><input id="newBagId" style="max-width:230px" placeholder="নতুন ID: CC-004"><button class="primary" id="addBag">নতুন ব্যাগ যোগ করুন</button><button class="secondary" id="printQr">QR তালিকা প্রিন্ট</button></div>
-  <div id="qrList" class="qrlist" style="margin-top:16px"></div>
- </div>
-</section>
-
-<section id="ledger" class="panel">
- <div class="card"><h3>📒 ব্যাগ ও জামানতের হিসাব</h3><p class="muted">ডেমোতে এই ব্রাউজারে করা লেনদেনগুলো দেখা যাবে।</p><div class="tablewrap"><table><thead><tr><th>সময়</th><th>ব্যাগ ID</th><th>কাজ</th><th>দোকান</th><th>জামানত</th><th>অবস্থা</th></tr></thead><tbody id="ledgerBody"></tbody></table></div><div class="actions"><button class="secondary" id="exportCsv">CSV হিসাব ডাউনলোড</button><button class="danger" id="resetDemo">ডেমো ডেটা রিসেট</button></div></div>
-</section>
-
-<section id="about" class="panel">
- <div class="grid">
-  <div class="card"><h3>Carry and Care-এর মূল ধারণা</h3><p class="muted">স্থানীয় মুদি ও গ্রোসারি দোকানগুলোকে একটি নেটওয়ার্কে যুক্ত করা। ক্রেতা একটি পুনর্ব্যবহারযোগ্য ব্যাগ জামানত দিয়ে নেবেন, সেটি নিজের কাছে রেখে পুনরায় ব্যবহার করতে পারবেন, অথবা নেটওয়ার্কের যেকোনো দোকানে ফেরত দিয়ে জামানত ফেরত পাবেন।</p>
-   <h3>QR দিয়ে কী তথ্য রাখা হবে?</h3><ul class="muted"><li>প্রতিটি ব্যাগের ইউনিক ID</li><li>কোন দোকান ব্যাগ দিয়েছে এবং কোথায় ফেরত এসেছে</li><li>লেনদেনের সময়, জামানত ও ব্যাগের অবস্থা</li><li>ব্যাগটি মোট কতবার পুনর্ব্যবহার হয়েছে</li></ul>
+<section id="bags" class="view">
+ <div class="grid2">
+  <div class="panel">
+   <h2>🏷️ নতুন ব্যাগ যোগ করুন</h2><p class="hint">প্রতিটি ব্যাগের জন্য আলাদা ID ও QR কোড তৈরি হবে।</p>
+   <label for="newBagId">নতুন ব্যাগ ID</label><input id="newBagId" placeholder="ফাঁকা রাখলে স্বয়ংক্রিয় ID হবে">
+   <div class="actions"><button class="btn" id="addBagBtn">ব্যাগ যোগ করুন</button><button class="btn secondary" id="printQrBtn">QR তালিকা প্রিন্ট</button></div>
+   <div id="newBagMessage"></div>
   </div>
-  <div class="card"><h3>প্রতিযোগিতার জন্য গুরুত্বপূর্ণ সীমাবদ্ধতা</h3><div class="notice">এটি একটি কার্যকরী প্রোটোটাইপ। তথ্য এই ডিভাইসের ব্রাউজারে সংরক্ষিত হয়। অন্য ফোন বা দোকানের সঙ্গে লাইভ ডেটা শেয়ার হয় না।</div><p class="muted">বাস্তব নেটওয়ার্ক চালু করতে অনলাইন ডেটাবেস, দোকানভিত্তিক লগইন, নিরাপদ লেনদেন রেকর্ড, ব্যাকআপ এবং পরিচালনার নিয়ম যোগ করতে হবে।</p><p class="muted">এখানে দেখানো ৳৫০ জামানত, দোকান ও ব্যাগের সংখ্যা পরীক্ষামূলক প্রস্তাব—বাস্তব বাজার-সমীক্ষায় যাচাই করে চূড়ান্ত করতে হবে।</p></div>
+  <div class="panel"><h2>📦 ব্যাগের তালিকা</h2><p class="hint">ব্যাগের QR কোড স্ক্যান করে অথবা ID লিখে তার বর্তমান অবস্থা দেখা যাবে।</p><label for="bagFilter">ব্যাগ খুঁজুন</label><input id="bagFilter" placeholder="ID বা দোকানের নাম লিখুন"></div>
+ </div>
+ <div id="bagList" class="qr-grid"></div>
+</section>
+
+<section id="ledger" class="view">
+ <div class="panel">
+  <h2>📒 ব্যাগ ও জামানতের হিসাব</h2><p class="hint">এই ডেমো ব্রাউজারে করা লেনদেনগুলো দেখা যাবে।</p>
+  <div class="actions no-print"><button class="btn secondary" id="csvBtn">CSV হিসাব ডাউনলোড</button><button class="btn secondary" id="jsonBtn">ডেটা ব্যাকআপ</button><button class="btn danger" id="resetBtn">ডেমো ডেটা রিসেট</button></div>
+  <div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>সময়</th><th>ব্যাগ ID</th><th>কাজ</th><th>দোকান</th><th>জামানত</th><th>অবস্থা</th></tr></thead><tbody id="ledgerBody"></tbody></table></div>
  </div>
 </section>
-<footer>Carry and Care • Idea Hunt Competition Demo • Designed for presentation</footer>
+
+<section id="rules" class="view">
+ <div class="grid2">
+  <div class="panel"><h2>Carry and Care কীভাবে কাজ করবে?</h2><ol><li>ক্রেতা অংশগ্রহণকারী দোকান থেকে ব্যাগ নেবেন এবং নির্ধারিত জামানত দেবেন।</li><li>ব্যাগটি নিজের কাছে রেখে একাধিকবার ব্যবহার করতে পারবেন।</li><li>ইচ্ছা করলে নেটওয়ার্কের যেকোনো অংশগ্রহণকারী দোকানে ফেরত দিতে পারবেন।</li><li>ফেরত গ্রহণের পর সম্পূর্ণ জামানত ফেরত দেওয়া হবে।</li></ol><div class="notice">ব্যাগ ফেরত দেওয়া বাধ্যতামূলক নয়। ক্রেতা চাইলে নিজের কাছে রেখে আবার ব্যবহার করতে পারবেন।</div></div>
+  <div class="panel"><h2>জামানত ও ক্ষতিগ্রস্ত ব্যাগের নীতি</h2><ul><li>ভালো ব্যাগ ফেরত: সম্পূর্ণ জামানত ফেরত।</li><li>স্বাভাবিক ব্যবহারে ছেঁড়া: সম্পূর্ণ জামানত ফেরত; ব্যাগ মেরামত হবে।</li><li>ব্যবহারের অনুপযোগী: ফেরত গ্রহণে সম্পূর্ণ জামানত ফেরত; ব্যাগটি বাদ/রিসাইকেল প্রক্রিয়ায় যাবে।</li></ul><p class="hint">ইচ্ছাকৃত ক্ষতি বা হারিয়ে গেলে কী হবে, তা বাস্তব পাইলটের আগে লিখিতভাবে জানাতে হবে।</p></div>
+  <div class="panel"><h2>QR দিয়ে কী তথ্য রাখা হবে?</h2><ul><li>প্রতিটি ব্যাগের ইউনিক ID</li><li>কোন দোকান ব্যাগ দিয়েছে এবং কোথায় ফেরত এসেছে</li><li>লেনদেনের সময়, জামানত ও ব্যাগের অবস্থা</li><li>ব্যাগটি মোট কতবার পুনর্ব্যবহার হয়েছে</li></ul></div>
+  <div class="panel"><h2>ডেমোর সীমাবদ্ধতা</h2><p class="hint">এই সংস্করণে তথ্য একই ব্রাউজারের ডিভাইসে সংরক্ষিত হয়। অন্য ফোন বা দোকানের সঙ্গে লাইভ ডেটা শেয়ার হয় না। বাস্তব নেটওয়ার্কের জন্য অনলাইন ডেটাবেস, দোকানভিত্তিক লগইন, নিরাপদ লেনদেন, ব্যাকআপ ও পরিচালনানীতি যোগ করতে হবে।</p><div class="notice">এটি প্রতিযোগিতার প্রোটোটাইপ; বাস্তব টাকা গ্রহণ বা ফেরত দেওয়ার ব্যবস্থা নয়।</div></div>
+ </div>
+</section>
+<footer>Carry and Care • Idea Hunt Competition Demo • Reuse Today, Greener Tomorrow</footer>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-const STORE_NAMES=["নাসিরাবাদ বাজার - দোকান ১","নাসিরাবাদ বাজার - দোকান ২","নাসিরাবাদ বাজার - দোকান ৩"];
-const KEY="carryCareDemo_v1";
-const initial=()=>({bags:["CC-001","CC-002","CC-003"].map(id=>({id,status:"ready",deposit:0,customer:"",lastStore:"",uses:0})),tx:[]});
+const KEY='carryCareDemoV2';
+const seed=()=>({bags:[{id:'CC-001',status:'ready',timesUsed:0,deposit:0,history:[]},{id:'CC-002',status:'ready',timesUsed:0,deposit:0,history:[]},{id:'CC-003',status:'ready',timesUsed:0,deposit:0,history:[]}],transactions:[]});
 let data;
-try{data=JSON.parse(localStorage.getItem(KEY))||initial()}catch(e){data=initial()}
-function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
-function el(id){return document.getElementById(id)}
-function money(n){return "৳"+Number(n||0).toLocaleString("en-BD")}
-function now(){return new Date().toLocaleString("bn-BD",{dateStyle:"short",timeStyle:"short"})}
-function bag(id){return data.bags.find(b=>b.id.toUpperCase()===String(id||"").trim().toUpperCase())}
-function log(id,action,store,deposit,status){data.tx.unshift({time:now(),id,action,store,deposit,status})}
-function fillStores(){["issueStore","returnStore"].forEach(id=>{el(id).innerHTML=STORE_NAMES.map((s,i)=>`<option value="${s}">${s}</option>`).join("")})}
-document.querySelectorAll("nav button").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b===btn));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===btn.dataset.tab));if(btn.dataset.tab==="bags")renderQr()}));
-function showBag(id){let b=bag(id);let out=el("scanResult");if(!b){out.className="notice";out.textContent="এই ID পাওয়া যায়নি। Bags ট্যাব থেকে নতুন ব্যাগ যোগ করুন।";return}
-out.className="notice success";out.innerHTML=`<b>${b.id}</b> • ${b.status==="ready"?"ব্যবহারের জন্য প্রস্তুত":b.status==="out"?"ক্রেতার কাছে আছে":b.status==="repair"?"মেরামত প্রয়োজন":"ব্যবহারের অনুপযোগী"}<br>মোট ফেরত/ব্যবহার: ${b.uses} বার<br>জামানত: ${money(b.deposit)}<br>শেষ দোকান: ${b.lastStore||"—"}`;
-el("issueBag").value=b.id;el("returnBag").value=b.id;
+try{data=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){data=seed()}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function bn(n){return Number(n||0).toLocaleString('bn-BD')}
+function money(n){return '৳'+bn(n)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function bag(id){return data.bags.find(b=>b.id.toUpperCase()===String(id||'').trim().toUpperCase())}
+function statusText(s){return ({ready:'প্রস্তুত',with_customer:'ক্রেতার কাছে',repair:'মেরামত প্রয়োজন',retired:'ব্যবহারের অনুপযোগী'})[s]||s}
+function statusPill(s){return `<span class="pill ${s==='with_customer'?'warn':s==='retired'?'red':''}">${statusText(s)}</span>`}
+function showMessage(id,msg,kind='good'){document.getElementById(id).innerHTML=`<div class="notice ${kind}">${msg}</div>`}
+function switchView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='bags')renderBags();if(v==='ledger')renderLedger()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
+function render(){
+ const total=data.bags.length,withC=data.bags.filter(b=>b.status==='with_customer').length,ready=data.bags.filter(b=>b.status==='ready').length;
+ const out=data.bags.filter(b=>b.status==='with_customer').reduce((a,b)=>a+Number(b.deposit||0),0);
+ document.getElementById('totalBags').textContent=bn(total);document.getElementById('withCustomer').textContent=bn(withC);document.getElementById('readyBags').textContent=bn(ready);document.getElementById('depositOut').textContent=money(out);
+ document.getElementById('heroReturns').textContent=bn(data.transactions.filter(t=>t.type==='return').length);
+ renderLedger();if(document.getElementById('bags').classList.contains('active'))renderBags();
 }
-el("manualFind").onclick=()=>showBag(el("manualId").value);
-el("issueBtn").onclick=()=>{
- let b=bag(el("issueBag").value),store=el("issueStore").value,dep=Number(el("issueDeposit").value);
- if(!b){el("issueMsg").textContent="ব্যাগ ID পাওয়া যায়নি। Bags ট্যাবে আগে ব্যাগ যোগ করুন।";return}
- if(b.status!=="ready"){el("issueMsg").textContent="এই ব্যাগটি এখন দেওয়া যাবে না। বর্তমান অবস্থা: "+b.status;return}
- if(!Number.isFinite(dep)||dep<0){el("issueMsg").textContent="সঠিক জামানতের পরিমাণ লিখুন।";return}
- b.status="out";b.deposit=dep;b.customer=el("issueCustomer").value.trim();b.lastStore=store;
- log(b.id,"ব্যাগ দেওয়া",store,dep,"ক্রেতার কাছে");el("issueMsg").className="notice success";el("issueMsg").textContent=`${b.id} ব্যাগ দেওয়া হয়েছে। জামানত ${money(dep)} রেকর্ড করা হয়েছে।`;save();showBag(b.id);
-};
-el("returnBtn").onclick=()=>{
- let b=bag(el("returnBag").value),store=el("returnStore").value,condition=el("returnCondition").value;
- if(!b){el("returnMsg").textContent="ব্যাগ ID পাওয়া যায়নি।";return}
- if(b.status!=="out"){el("returnMsg").textContent="এই ব্যাগটি বর্তমানে ক্রেতার কাছে আছে বলে রেকর্ড নেই।";return}
- let refund=b.deposit;
- b.uses+=1;b.deposit=0;b.customer="";b.lastStore=store;
- b.status=condition==="good"?"ready":condition==="repair"?"repair":"retired";
- log(b.id,condition==="good"?"ব্যাগ ফেরত":"ক্ষতিগ্রস্ত ব্যাগ ফেরত",store,refund,condition==="good"?"পুনরায় ব্যবহারযোগ্য":condition==="repair"?"মেরামত প্রয়োজন":"ব্যবহারের অনুপযোগী");
- el("returnMsg").className="notice success";
- el("returnMsg").textContent=`ব্যাগ ফেরত রেকর্ড হয়েছে। ক্রেতাকে সম্পূর্ণ ${money(refund)} জামানত ফেরত দিতে হবে। ব্যাগের অবস্থা: ${b.status==="ready"?"পুনরায় ব্যবহারযোগ্য":b.status==="repair"?"মেরামত প্রয়োজন":"ব্যবহারের অনুপযোগী"}।`;
- save();showBag(b.id);
-};
-el("addBag").onclick=()=>{let id=el("newBagId").value.trim().toUpperCase();if(!/^CC-[A-Z0-9-]{2,12}$/.test(id)){alert("উদাহরণ: CC-004 — এই ফরম্যাটে ID লিখুন।");return}if(bag(id)){alert("এই ID আগে থেকেই আছে।");return}data.bags.push({id,status:"ready",deposit:0,customer:"",lastStore:"",uses:0});el("newBagId").value="";save();renderQr()};
-function renderQr(){let box=el("qrList");box.innerHTML="";data.bags.forEach(b=>{let d=document.createElement("div");d.className="qrbox";let q=document.createElement("div");q.id="qr_"+b.id.replace(/[^a-z0-9]/gi,"_");d.appendChild(q);let name=document.createElement("b");name.textContent=b.id;d.appendChild(name);let st=document.createElement("span");st.className="badge "+(b.status==="out"?"warn":b.status==="repair"||b.status==="retired"?"red":"");st.textContent=b.status==="ready"?"প্রস্তুত":b.status==="out"?"ক্রেতার কাছে":b.status==="repair"?"মেরামত":"অবসর";d.appendChild(st);box.appendChild(d);if(window.QRCode)new QRCode(q,{text:"CARRYCARE:BAG:"+b.id,width:132,height:132,colorDark:"#174c37",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});else q.textContent="QR তৈরির জন্য ইন্টারনেট প্রয়োজন";})}
-function renderAll(){let total=data.bags.length,out=data.bags.filter(b=>b.status==="out").length,ready=data.bags.filter(b=>b.status==="ready").length,dep=data.bags.reduce((s,b)=>s+(b.deposit||0),0),ret=data.tx.filter(t=>t.action.includes("ফেরত")).length;
-el("statTotal").textContent=total;el("statOut").textContent=out;el("statReady").textContent=ready;el("statDeposit").textContent=money(dep);el("heroReuse").textContent=ret;
-el("ledgerBody").innerHTML=data.tx.length?data.tx.map(t=>`<tr><td>${t.time}</td><td><b>${t.id}</b></td><td>${t.action}</td><td>${t.store}</td><td>${money(t.deposit)}</td><td>${t.status}</td></tr>`).join(""):`<tr><td colspan="6" class="empty">এখনো কোনো লেনদেন নেই।</td></tr>`;
+function bagDetails(id){
+ const b=bag(id);if(!b)return `<div class="notice bad">এই ID-তে কোনো ব্যাগ পাওয়া যায়নি।</div>`;
+ const hist=(b.history||[]).slice(-5).reverse().map(h=>`<li>${esc(h.action)} — ${esc(h.shop)} (${esc(h.time)})</li>`).join('')||'<li>এখনও কোনো লেনদেন নেই</li>';
+ return `<strong>${esc(b.id)}</strong> ${statusPill(b.status)}<p class="hint">ব্যবহার: ${bn(b.timesUsed)} বার · জামানত: ${money(b.deposit)} · সর্বশেষ দোকান: ${esc(b.shop||'—')}</p><ul>${hist}</ul><div class="actions no-print"><button class="btn secondary" onclick="prefill('issue','${esc(b.id)}')">ব্যাগ দিন</button><button class="btn secondary" onclick="prefill('return','${esc(b.id)}')">ব্যাগ ফেরত</button></div>`;
 }
-el("printQr").onclick=()=>{renderQr();window.print()};
-el("exportCsv").onclick=()=>{let rows=[["সময়","ব্যাগ ID","কাজ","দোকান","জামানত","অবস্থা"],...data.tx.map(t=>[t.time,t.id,t.action,t.store,t.deposit,t.status])];let csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="carry-and-care-ledger.csv";a.click();URL.revokeObjectURL(a.href)};
-el("resetDemo").onclick=()=>{if(confirm("সব ডেমো রেকর্ড মুছে নতুন করে শুরু করবেন?")){data=initial();save();renderQr()}};
-let stream=null,scanTimer=null,detector=null;
-el("startScan").onclick=async()=>{
- if(!("BarcodeDetector" in window)){el("cameraStatus").textContent="এই ব্রাউজারে সরাসরি QR scanner সমর্থিত নয়। QR ID হাতে লিখে ব্যবহার করুন।";return}
- try{
-  detector=new BarcodeDetector({formats:["qr_code"]});
-  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});
-  let reader=el("reader");reader.innerHTML="";let video=document.createElement("video");video.setAttribute("playsinline","");video.autoplay=true;video.srcObject=stream;reader.appendChild(video);await video.play();
-  el("startScan").disabled=true;el("stopScan").disabled=false;el("cameraStatus").textContent="ক্যামেরা চালু। QR কোডটি ফ্রেমের মধ্যে ধরুন।";
-  scanTimer=setInterval(async()=>{try{let codes=await detector.detect(video);if(codes.length){let raw=codes[0].rawValue;let id=raw.startsWith("CARRYCARE:BAG:")?raw.split(":").pop():raw;el("manualId").value=id;showBag(id);stopScanner()}}catch(e){}},450);
- }catch(e){el("cameraStatus").textContent="ক্যামেরা চালু হয়নি। HTTPS, camera permission এবং অন্য অ্যাপ ক্যামেরা ব্যবহার করছে কি না পরীক্ষা করুন।"}
+function lookup(){let id=document.getElementById('lookupId').value;document.getElementById('lookupResult').innerHTML=bagDetails(id)}
+document.getElementById('lookupBtn').onclick=lookup;
+document.getElementById('lookupId').addEventListener('keydown',e=>{if(e.key==='Enter')lookup()});
+function prefill(view,id){switchView(view);document.getElementById(view==='issue'?'issueId':'returnId').value=id}
+document.getElementById('issueBtn').onclick=()=>{
+ const id=document.getElementById('issueId').value.trim(),shop=document.getElementById('issueShop').value.trim(),name=document.getElementById('customerName').value.trim(),amount=Number(document.getElementById('depositAmount').value);
+ const b=bag(id);if(!b)return showMessage('issueMessage','ব্যাগ ID পাওয়া যায়নি। আগে ব্যাগ যোগ করুন বা QR ID ঠিক করুন।','bad');
+ if(b.status!=='ready')return showMessage('issueMessage',`এই ব্যাগটি এখন "${statusText(b.status)}" অবস্থায় আছে। নতুন করে দেওয়া যাবে না।`,'bad');
+ if(!shop)return showMessage('issueMessage','দোকানের নাম লিখুন।','bad');if(!(amount>0))return showMessage('issueMessage','সঠিক জামানতের পরিমাণ লিখুন।','bad');
+ b.status='with_customer';b.deposit=amount;b.shop=shop;b.customer=name;b.issuedAt=new Date().toISOString();b.history=b.history||[];b.history.push({action:'ব্যাগ দেওয়া',shop,time:new Date().toLocaleString('bn-BD')});
+ data.transactions.unshift({time:new Date().toISOString(),id,type:'issue',shop,amount,status:'ক্রেতার কাছে',condition:'—'});
+ save();showMessage('issueMessage',`${esc(id)} ব্যাগটি ${esc(shop)} থেকে দেওয়া হয়েছে। জামানত ${money(amount)} রেকর্ড হয়েছে।`);document.getElementById('issueId').value='';document.getElementById('customerName').value='';
 };
-function stopScanner(){if(scanTimer)clearInterval(scanTimer);scanTimer=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;el("startScan").disabled=false;el("stopScan").disabled=true;el("reader").innerHTML='<span class="muted">স্ক্যানার বন্ধ। আবার চালু করতে বাটনে চাপ দিন।</span>'}
-el("stopScan").onclick=stopScanner;
-fillStores();renderAll();renderQr();
+document.getElementById('returnBtn').onclick=()=>{
+ const id=document.getElementById('returnId').value.trim(),shop=document.getElementById('returnShop').value.trim(),condition=document.getElementById('bagCondition').value,b=bag(id);
+ if(!b)return showMessage('returnMessage','এই ব্যাগ ID পাওয়া যায়নি।','bad');if(b.status!=='with_customer')return showMessage('returnMessage','এই ব্যাগটি বর্তমানে কোনো ক্রেতার কাছে আছে বলে রেকর্ড নেই।','bad');if(!shop)return showMessage('returnMessage','ফেরত নেওয়া দোকানের নাম লিখুন।','bad');
+ const refund=Number(b.deposit||0),labels={good:'ভালো / পুনরায় ব্যবহারযোগ্য',repair:'স্বাভাবিক ব্যবহারে ছেঁড়া — মেরামত প্রয়োজন',retire:'ব্যবহারের অনুপযোগী — বাদ দিতে হবে'};
+ b.status=condition==='good'?'ready':condition==='repair'?'repair':'retired';b.timesUsed=(b.timesUsed||0)+1;b.deposit=0;b.shop=shop;b.customer='';b.history=b.history||[];b.history.push({action:'ব্যাগ ফেরত',shop,time:new Date().toLocaleString('bn-BD'),condition:labels[condition]});
+ data.transactions.unshift({time:new Date().toISOString(),id,type:'return',shop,amount:refund,status:statusText(b.status),condition:labels[condition]});
+ save();showMessage('returnMessage',`${esc(id)} ব্যাগ ফেরত নেওয়া হয়েছে। সম্পূর্ণ জামানত ${money(refund)} ফেরত দেওয়ার হিসাব হয়েছে। ব্যাগের অবস্থা: ${labels[condition]}।`);document.getElementById('returnId').value='';
+};
+function nextId(){let max=0;data.bags.forEach(b=>{let m=b.id.match(/CC-(\d+)/i);if(m)max=Math.max(max,Number(m[1]))});return 'CC-'+String(max+1).padStart(3,'0')}
+document.getElementById('addBagBtn').onclick=()=>{let id=(document.getElementById('newBagId').value.trim()||nextId()).toUpperCase();if(bag(id))return showMessage('newBagMessage','এই ID আগে থেকেই আছে।','bad');data.bags.push({id,status:'ready',timesUsed:0,deposit:0,history:[]});save();document.getElementById('newBagId').value='';showMessage('newBagMessage',`${id} ব্যাগ যোগ হয়েছে। নিচে QR কোড তৈরি হয়েছে।`);renderBags()};
+function makeQr(target,id){if(typeof QRCode==='undefined'){target.textContent='QR library লোড হয়নি — ইন্টারনেট সংযোগ পরীক্ষা করুন';return}target.innerHTML='';new QRCode(target,{text:id,width:116,height:116,colorDark:'#18352a',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}
+function renderBags(){
+ const q=(document.getElementById('bagFilter').value||'').toLowerCase(),el=document.getElementById('bagList');el.innerHTML='';
+ data.bags.filter(b=>(b.id+' '+(b.shop||'')).toLowerCase().includes(q)).forEach(b=>{
+  const card=document.createElement('div');card.className='qr-card';card.innerHTML=`<b>${esc(b.id)}</b><div class="qr"></div>${statusPill(b.status)}<p class="modal-note">ব্যবহার: ${bn(b.timesUsed)} বার</p><button class="btn secondary no-print" type="button">বিস্তারিত</button>`;
+  card.querySelector('button').onclick=()=>{document.getElementById('lookupId').value=b.id;document.getElementById('lookupResult').innerHTML=bagDetails(b.id);switchView('scan')};el.appendChild(card);makeQr(card.querySelector('.qr'),b.id);
+ });
+ if(!el.children.length)el.innerHTML='<p class="hint">কোনো ব্যাগ পাওয়া যায়নি।</p>';
+}
+document.getElementById('bagFilter').addEventListener('input',renderBags);
+document.getElementById('printQrBtn').onclick=()=>{renderBags();window.print()};
+function renderLedger(){
+ const body=document.getElementById('ledgerBody');if(!body)return;
+ body.innerHTML=data.transactions.map(t=>`<tr><td>${esc(new Date(t.time).toLocaleString('bn-BD'))}</td><td><b>${esc(t.id)}</b></td><td>${t.type==='issue'?'ব্যাগ দেওয়া':'ব্যাগ ফেরত'}</td><td>${esc(t.shop)}</td><td>${money(t.amount)}</td><td>${esc(t.status)}${t.condition&&t.condition!=='—'?' · '+esc(t.condition):''}</td></tr>`).join('')||'<tr><td colspan="6">এখনও কোনো লেনদেন নেই।</td></tr>';
+}
+function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+document.getElementById('csvBtn').onclick=()=>{const rows=[['সময়','ব্যাগ ID','কাজ','দোকান','জামানত','অবস্থা','ব্যাগের অবস্থা'],...data.transactions.map(t=>[new Date(t.time).toLocaleString('bn-BD'),t.id,t.type==='issue'?'ব্যাগ দেওয়া':'ব্যাগ ফেরত',t.shop,t.amount,t.status,t.condition||''])];download('carry-and-care-ledger.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8')};
+document.getElementById('jsonBtn').onclick=()=>download('carry-and-care-backup.json',JSON.stringify(data,null,2),'application/json');
+document.getElementById('resetBtn').onclick=()=>{if(confirm('সব ডেমো লেনদেন মুছে প্রাথমিক ৩টি ব্যাগে ফিরবেন? আগে প্রয়োজনীয় CSV/JSON ব্যাকআপ নিন।')){data=seed();save();showMessage('lookupResult','ডেমো ডেটা রিসেট হয়েছে।')}};
+let scanner=null;
+document.getElementById('startScan').onclick=async()=>{
+ if(typeof Html5Qrcode==='undefined'){showMessage('lookupResult','QR স্ক্যান লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।','bad');return}
+ try{scanner=new Html5Qrcode('reader');await scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:220,height:220}},decoded=>{
+  const id=decoded.trim();document.getElementById('lookupId').value=id;lookup();scanner.stop().then(()=>{document.getElementById('startScan').disabled=false;document.getElementById('stopScan').disabled=true}).catch(()=>{});document.getElementById('startScan').disabled=false;document.getElementById('stopScan').disabled=true;
+ },()=>{});document.getElementById('startScan').disabled=true;document.getElementById('stopScan').disabled=false;
+ }catch(e){showMessage('lookupResult','ক্যামেরা চালু করা যায়নি। HTTPS লিংক, ক্যামেরা পারমিশন ও অন্য অ্যাপে ক্যামেরা ব্যবহার হচ্ছে কি না পরীক্ষা করুন।','bad');document.getElementById('startScan').disabled=false}
+};
+document.getElementById('stopScan').onclick=async()=>{if(scanner){try{await scanner.stop();scanner.clear()}catch(e){}scanner=null}document.getElementById('startScan').disabled=false;document.getElementById('stopScan').disabled=true};
+function handleQr(id){document.getElementById('lookupId').value=id;lookup()}
+window.addEventListener('storage',e=>{if(e.key===KEY){try{data=JSON.parse(e.newValue);render()}catch(err){}}});
+render();renderBags();
 </script>
-</body>
-</html>
+</body></html>
