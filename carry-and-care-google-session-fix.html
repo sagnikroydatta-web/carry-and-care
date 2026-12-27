@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#145b43">
+<title>Carry and Care | Management System</title>
+<style>
+:root{--g:#145b43;--g2:#23795b;--mint:#eaf5ef;--cream:#fbfcf6;--ink:#18352a;--muted:#687b72;--line:#dce8e0;--gold:#e7b94e;--red:#b83c3c;--shadow:0 8px 26px rgba(23,67,48,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:var(--g);color:white;padding:12px max(14px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border:1px solid #8db9a2;border-radius:12px;display:grid;place-items:center;font-size:23px}.brand strong{display:block;letter-spacing:.04em}.brand small{color:#c9e1d4}
+main{max-width:1180px;margin:auto;padding:20px 14px 44px}.hidden{display:none!important}
+.hero{background:linear-gradient(120deg,#eaf5ef,#fff);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;grid-template-columns:1.5fr .7fr;gap:16px;align-items:center}.hero h1{font-size:clamp(24px,4vw,34px);margin:0 0 8px;color:var(--g)}.hero p{margin:0;color:var(--muted);line-height:1.65}
+.hero-stat,.stat,.panel,.card{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.hero-stat{padding:16px;text-align:center}.hero-stat b{font-size:28px;color:var(--g);display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.stat{padding:13px}.stat b{font-size:23px;color:var(--g);display:block}.stat span{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:7px;overflow:auto;padding:5px 0 12px;margin:8px 0}.tab{border:1px solid var(--line);background:white;border-radius:999px;padding:9px 13px;white-space:nowrap;color:var(--ink);font-weight:650;cursor:pointer}.tab.active{background:var(--g);color:white;border-color:var(--g)}
+.view{display:none}.view.active{display:block}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.panel{padding:17px;margin-bottom:12px}.panel h2{font-size:18px;margin:0 0 12px;color:var(--g)}.panel h3{font-size:15px;margin:0 0 9px;color:var(--g)}.hint{font-size:13px;color:var(--muted);line-height:1.55;margin:8px 0 12px}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #d7e3db;border-radius:10px;background:#fff;color:var(--ink);font:inherit;min-height:43px}input:focus,select:focus,textarea:focus{outline:2px solid #a7d4ba;border-color:var(--g2)}
+button{font:inherit}.btn{border:0;border-radius:10px;background:var(--g2);color:white;padding:10px 14px;font-weight:700;cursor:pointer}.btn.secondary{background:#eef5f0;color:var(--g)}.btn.danger{background:#fff0ef;color:var(--red)}.btn.gold{background:#f4c85d;color:#3c3215}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.between{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.notice{background:#fff8e7;border:1px solid #f1dfad;border-radius:11px;padding:11px 13px;font-size:13px;color:#66501c;line-height:1.55;margin:10px 0}.good{background:#eaf6ee;border-color:#c9e4d1;color:#205b39}.bad{background:#fff0ef;border-color:#f0c9c6;color:#87302b}
+.pill{display:inline-block;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:750;background:#eaf5ef;color:#1b6546}.pill.warn{background:#fff3d7;color:#79520b}.pill.red{background:#ffe9e7;color:#963b35}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;font-size:13px;min-width:650px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f1f7f3;color:var(--g)}.scanner-box{min-height:180px;border:1px dashed #b9d0c1;border-radius:13px;background:#f3f7f3;display:grid;place-items:center;overflow:hidden;color:var(--muted);text-align:center;padding:10px}#reader{width:100%;max-width:440px;margin:auto}#reader video{border-radius:10px}.qr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:12px}.qr-card{border:1px solid var(--line);border-radius:12px;padding:11px;text-align:center;break-inside:avoid}.qr-card canvas,.qr-card img{margin:8px auto;max-width:130px}.qr-card b{display:block;color:var(--g)}.result{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;background:#fbfdfb}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}.muted{color:var(--muted)}.right{text-align:right}.small{font-size:12px}
+@media(max-width:720px){main{padding:13px 11px 30px}.hero{grid-template-columns:1fr;padding:17px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.grid2,.grid3{grid-template-columns:1fr}.panel{padding:14px}header{padding:10px 12px}}
+@media print{header,.tabs,.no-print,footer{display:none!important}body{background:white}.view{display:block!important}.panel,.stat{box-shadow:none;break-inside:avoid}.qr-grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">♻</div><div><strong>CARRY AND CARE</strong><small>Reusable Bag Return Network</small></div></div>
+ <div class="row" style="flex:0 1 auto"><span id="topRole" class="pill">Guest</span><button id="signOutBtn" class="btn secondary hidden">Logout</button></div>
+</header>
+<main>
+<section id="authSection">
+ <div class="hero"><div><h1>একটি ব্যাগ, বহুবার ব্যবহার।</h1><p>স্থানীয় দোকানগুলোর মাধ্যমে পুনর্ব্যবহারযোগ্য ব্যাগ নেওয়া, QR দিয়ে শনাক্ত করা এবং অংশগ্রহণকারী দোকানে ফেরত দেওয়ার সমন্বিত ব্যবস্থা।</p></div><div class="hero-stat"><b>Carry & Care</b><span class="muted">একটি দায়িত্বশীল নেটওয়ার্ক</span></div></div>
+ <div class="grid2" style="margin-top:14px">
+  <section class="panel">
+   <h2>লগইন</h2><label for="loginEmail">ইমেইল</label><input id="loginEmail" type="email" autocomplete="username" placeholder="name@example.com">
+   <label for="loginPassword">পাসওয়ার্ড</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড">
+   <div class="actions"><button class="btn" id="loginBtn">লগইন করুন</button><button class="btn secondary" id="googleBtn">Google দিয়ে লগইন</button></div>
+   <p class="hint">অ্যাকাউন্টের অনুমোদন না থাকলে ড্যাশবোর্ডে প্রবেশ করা যাবে না।</p>
+  </section>
+  <section class="panel">
+   <h2>Shopkeeper Registration</h2><label for="regName">আপনার নাম</label><input id="regName" autocomplete="name" placeholder="পূর্ণ নাম">
+   <label for="regPhone">মোবাইল নম্বর</label><input id="regPhone" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX">
+   <label for="regShop">দোকানের নাম</label><input id="regShop" placeholder="দোকানের নাম">
+   <label for="regAddress">দোকানের ঠিকানা</label><textarea id="regAddress" rows="2" placeholder="সম্পূর্ণ ঠিকানা"></textarea>
+   <label for="regEmail">ইমেইল</label><input id="regEmail" type="email" autocomplete="email" placeholder="name@example.com">
+   <label for="regPassword">পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input id="regPassword" type="password" autocomplete="new-password" placeholder="পাসওয়ার্ড">
+   <div class="actions"><button class="btn" id="registerBtn">আবেদন জমা দিন</button></div>
+   <p class="hint">নতুন আবেদন Admin অনুমোদন না দেওয়া পর্যন্ত Pending থাকবে।</p>
+  </section>
+ </div>
+ <div id="authMessage" class="notice hidden"></div>
+</section>
+
+<section id="appSection" class="hidden">
+ <div class="between"><div><h1 id="welcomeTitle" style="font-size:25px;color:var(--g);margin:5px 0">Dashboard</h1><p id="welcomeMeta" class="muted small"></p></div><span id="statusPill" class="pill"></span></div>
+ <div id="pendingNotice" class="notice warn hidden">তোমার অ্যাকাউন্ট এখনো Admin অনুমোদন করেনি। অনুমোদন না পাওয়া পর্যন্ত কার্যক্রম বন্ধ থাকবে।</div>
+ <div id="rejectedNotice" class="notice bad hidden">তোমার আবেদন অনুমোদিত হয়নি। Admin-এর সঙ্গে যোগাযোগ করো।</div>
+ <div id="dashboardArea" class="hidden">
+  <div class="stats">
+   <div class="stat"><b id="statBags">০</b><span>মোট ব্যাগ</span></div>
+   <div class="stat"><b id="statOut">০</b><span>ক্রেতার কাছে</span></div>
+   <div class="stat"><b id="statReady">০</b><span>প্রস্তুত ব্যাগ</span></div>
+   <div class="stat"><b id="statDeposit">৳০</b><span>বাইরে থাকা জামানত</span></div>
+  </div>
+  <nav class="tabs no-print" id="appTabs">
+   <button class="tab active" data-view="overview">ড্যাশবোর্ড</button>
+   <button class="tab admin-only" data-view="approvals">Approval</button>
+   <button class="tab admin-only" data-view="shops">দোকান</button>
+   <button class="tab" data-view="bags">ব্যাগ ও QR</button>
+   <button class="tab" data-view="scan">QR Scanner</button>
+   <button class="tab" data-view="issue">ব্যাগ দেওয়া</button>
+   <button class="tab" data-view="return">ব্যাগ ফেরত</button>
+   <button class="tab" data-view="ledger">লেনদেন</button>
+   <button class="tab admin-only" data-view="settings">সেটিংস</button>
+  </nav>
+
+  <section id="overview" class="view active">
+   <div class="grid2">
+    <div class="panel"><h2>অ্যাকাউন্ট তথ্য</h2><div id="profileSummary" class="result"></div></div>
+    <div class="panel"><h2>দ্রুত কাজ</h2><div class="actions"><button class="btn" data-goto="scan">QR স্ক্যান</button><button class="btn secondary" data-goto="issue">ব্যাগ ইস্যু</button><button class="btn secondary" data-goto="return">ব্যাগ ফেরত</button></div><p class="hint">শুধু অনুমোদিত Shopkeeper ব্যাগ ইস্যু ও ফেরত নিতে পারবেন।</p></div>
+   </div>
+   <div class="panel"><h2>সাম্প্রতিক লেনদেন</h2><div id="recentTransactions" class="muted small">লোড হচ্ছে...</div></div>
+  </section>
+
+  <section id="approvals" class="view">
+   <div class="panel"><h2>Shopkeeper Approval</h2><p class="hint">নতুন আবেদন যাচাই করে অনুমোদন বা প্রত্যাখ্যান করো। অনুমোদনের সময় একটি দোকান নির্বাচন বা নতুন দোকান তৈরি করা যাবে।</p>
+    <div class="table-wrap"><table><thead><tr><th>নাম / যোগাযোগ</th><th>দোকান</th><th>আবেদন</th><th>অ্যাকশন</th></tr></thead><tbody id="approvalRows"><tr><td colspan="4">লোড হচ্ছে...</td></tr></tbody></table></div>
+   </div>
+  </section>
+
+  <section id="shops" class="view">
+   <div class="grid2">
+    <div class="panel"><h2>নতুন দোকান তৈরি</h2><label>দোকানের নাম</label><input id="shopName" placeholder="দোকানের নাম"><label>ঠিকানা</label><textarea id="shopAddress" rows="2" placeholder="দোকানের ঠিকানা"></textarea><label>যোগাযোগ নম্বর</label><input id="shopPhone" placeholder="01XXXXXXXXX"><div class="actions"><button class="btn" id="createShopBtn">দোকান যোগ করুন</button></div></div>
+    <div class="panel"><h2>দোকানের তালিকা</h2><div id="shopList" class="muted small">লোড হচ্ছে...</div></div>
+   </div>
+  </section>
+
+  <section id="bags" class="view">
+   <div class="grid2">
+    <div class="panel"><h2>নতুন ব্যাগ নিবন্ধন</h2><label>Bag ID</label><input id="newBagId" placeholder="CC-0001"><label>ব্যাগের ধরন / বিবরণ</label><input id="newBagType" placeholder="Reusable shopping bag"><label>শুরুর দোকান</label><select id="newBagShop"></select><div class="actions"><button class="btn" id="addBagBtn">ব্যাগ নিবন্ধন ও QR তৈরি</button></div><p class="hint">প্রতিটি Bag ID অবশ্যই আলাদা হতে হবে।</p></div>
+    <div class="panel"><h2>ব্যাগ খোঁজা</h2><label>Bag ID</label><input id="bagSearchId" placeholder="CC-0001"><div class="actions"><button class="btn secondary" id="bagSearchBtn">খুঁজুন</button><button class="btn secondary" id="printQrsBtn">QR তালিকা প্রিন্ট</button></div><div id="bagSearchResult" class="result">ব্যাগের তথ্য এখানে দেখাবে।</div></div>
+   </div>
+   <div class="panel"><h2>ব্যাগ তালিকা ও QR</h2><div class="table-wrap"><table><thead><tr><th>Bag ID</th><th>বিবরণ</th><th>অবস্থা</th><th>বর্তমান দোকান</th><th>QR</th></tr></thead><tbody id="bagRows"><tr><td colspan="5">লোড হচ্ছে...</td></tr></tbody></table></div><div id="qrPrintArea" class="qr-grid"></div></div>
+  </section>
+
+  <section id="scan" class="view">
+   <div class="grid2">
+    <div class="panel"><h2>📷 QR Scanner</h2><p class="hint">ক্যামেরা চালু করতে অনুমতি দাও। ওয়েবসাইট HTTPS-এ চালু থাকতে হবে।</p><div class="scanner-box"><div id="reader">স্ক্যানার চালু করতে বাটনে চাপ দাও</div></div><div class="actions"><button class="btn" id="startScan">ক্যামেরা চালু</button><button class="btn secondary" id="stopScan" disabled>বন্ধ</button></div></div>
+    <div class="panel"><h2>QR ID দিয়ে খোঁজ</h2><label>Bag ID</label><input id="lookupId" placeholder="CC-0001"><div class="actions"><button class="btn" id="lookupBtn">ব্যাগ দেখুন</button></div><div id="lookupResult" class="result">স্ক্যান বা ID দেওয়ার পর ব্যাগের তথ্য দেখাবে।</div></div>
+   </div>
+  </section>
+
+  <section id="issue" class="view">
+   <div class="grid2">
+    <div class="panel"><h2>ক্রেতাকে ব্যাগ দেওয়া</h2><label>Bag ID</label><input id="issueBagId" placeholder="CC-0001"><label>ক্রেতার নাম (ঐচ্ছিক)</label><input id="issueCustomer" placeholder="ক্রেতার নাম"><label>মোবাইল নম্বর (ঐচ্ছিক)</label><input id="issuePhone" placeholder="01XXXXXXXXX"><label>নগদ জামানত (৳)</label><input id="issueDeposit" type="number" min="0" step="1"><div class="notice">জামানত দোকানে নগদে গ্রহণ করবে। এখানে শুধু গ্রহণের হিসাব রেকর্ড হবে।</div><div class="actions"><button class="btn" id="issueBtn">ব্যাগ ইস্যু রেকর্ড</button></div></div>
+    <div class="panel"><h2>ইস্যু করার নিয়ম</h2><p class="hint">ব্যাগের অবস্থা Ready হতে হবে। ইস্যুর সময় বর্তমান দোকান, Shopkeeper এবং জামানতের পরিমাণ লেনদেনে সংরক্ষিত হবে।</p><div id="issueInfo" class="result">প্রথমে Bag ID লিখুন।</div></div>
+   </div>
+  </section>
+
+  <section id="return" class="view">
+   <div class="grid2">
+    <div class="panel"><h2>ব্যাগ ফেরত ও নগদ Refund</h2><label>Bag ID</label><input id="returnBagId" placeholder="CC-0001"><label>Refund amount (৳)</label><input id="returnRefund" type="number" min="0" step="1"><div class="notice">ব্যাগ যেকোনো অনুমোদিত অংশগ্রহণকারী দোকানে ফেরত নেওয়া যাবে। Refund দোকান থেকে নগদে দিতে হবে; অ্যাপ কেবল রেকর্ড রাখবে।</div><div class="actions"><button class="btn" id="returnBtn">ফেরত ও Refund রেকর্ড</button></div></div>
+    <div class="panel"><h2>ফেরতের তথ্য</h2><div id="returnInfo" class="result">Bag ID দিলে বর্তমান জামানত দেখা যাবে।</div></div>
+   </div>
+  </section>
+
+  <section id="ledger" class="view">
+   <div class="panel"><div class="between"><h2>Cash Deposit & Transaction Ledger</h2><button class="btn secondary" id="exportCsvBtn">CSV Export</button></div><p class="hint">এটি নগদ জামানত ও Refund-এর হিসাব। কোনো অনলাইন পেমেন্ট এখানে প্রসেস হয় না।</p><div class="table-wrap"><table><thead><tr><th>সময়</th><th>ধরন</th><th>Bag ID</th><th>দোকান</th><th>পরিমাণ</th><th>Shopkeeper</th></tr></thead><tbody id="ledgerRows"><tr><td colspan="6">লোড হচ্ছে...</td></tr></tbody></table></div></div>
+  </section>
+
+  <section id="settings" class="view">
+   <div class="grid2">
+    <div class="panel"><h2>সিস্টেম সেটিংস</h2><label>প্রতি ব্যাগের ডিফল্ট জামানত (৳)</label><input id="depositSetting" type="number" min="0" step="1"><div class="actions"><button class="btn" id="saveSettingsBtn">সেটিংস সংরক্ষণ</button></div><p class="hint">এই সেটিং নতুন ইস্যুর ডিফল্ট পরিমাণ নির্ধারণ করবে। পুরোনো লেনদেন পরিবর্তন করবে না।</p></div>
+    <div class="panel"><h2>সিস্টেম নোট</h2><p class="hint">Admin-এর অনুমোদন, দোকান, ব্যাগ এবং জামানত-সংক্রান্ত রেকর্ড Firestore-এ সংরক্ষিত হবে। বাস্তব ব্যবহারের আগে Security Rules পরীক্ষা করা বাধ্যতামূলক।</p></div>
+   </div>
+  </section>
+ </div>
+</section>
+<footer>Carry and Care • Reusable Bag Return Network</footer>
+</main>
+
+<div id="ccBootStatus" role="status" style="position:sticky;top:0;z-index:99999;padding:10px 14px;background:#fff4cc;color:#573d00;border:1px solid #e6c96b;font:14px/1.5 system-ui,sans-serif;text-align:center">
+Carry and Care চালু হচ্ছে… ইন্টারনেট সংযোগ পরীক্ষা করা হচ্ছে।
+</div>
+<script type="module">
+const bootStatus=document.getElementById("ccBootStatus");
+function showBootError(message){
+ if(bootStatus){bootStatus.style.background="#ffe1e1";bootStatus.style.color="#7a1010";bootStatus.style.borderColor="#d88";bootStatus.textContent="Carry and Care চালু হয়নি: "+message+" | পেজ Reload করে আবার চেষ্টা করো।";}
+}
+window.addEventListener("error",e=>showBootError(e.message||"JavaScript error"));
+window.addEventListener("unhandledrejection",e=>showBootError(e.reason?.message||String(e.reason||"Promise error")));
+try{
+ const [{initializeApp},{getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,GoogleAuthProvider,signInWithRedirect,getRedirectResult,setPersistence,browserLocalPersistence,signOut,updateProfile},{getFirestore,doc,getDoc,setDoc,addDoc,collection,getDocs,query,where,orderBy,limit,serverTimestamp,runTransaction,writeBatch}]=await Promise.all([
+  import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js"),
+  import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js"),
+  import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js")
+ ]);
+
+const firebaseConfig={
+ apiKey:"AIzaSyBAoTNs-9l9_sEUyIz2o3dTMQU5L9qzvA0",
+ authDomain:"carry-and-care.firebaseapp.com",
+ projectId:"carry-and-care",
+ storageBucket:"carry-and-care.firebasestorage.app",
+ messagingSenderId:"616118354391",
+ appId:"1:616118354391:web:5bffeaecc738032b86cb92"
+};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+// Keep the Firebase session in this browser across the Google redirect.
+await setPersistence(auth,browserLocalPersistence);
+const $=id=>document.getElementById(id);
+let currentUser=null,profile=null,activeShop=null,shopsCache=[],bagsCache=[],txCache=[],scanner=null,depositDefault=50;
+const bn=n=>Number(n||0).toLocaleString("bn-BD");
+const money=n=>"৳"+bn(n);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const msg=(id,text,kind="")=>{const el=$(id);el.textContent=text;el.className="notice "+kind;el.classList.remove("hidden")};
+const hide=id=>$(id).classList.add("hidden");
+const show=id=>$(id).classList.remove("hidden");
+const fail=e=>{console.error(e);alert(friendly(e))};
+function friendly(e){const c=e?.code||"";if(c.includes("permission-denied"))return"Firebase permission denied. Firestore Rules এখনো এই কাজের অনুমতি দেয়নি।";if(c.includes("email-already-in-use"))return"এই ইমেইলে আগে থেকেই অ্যাকাউন্ট আছে।";if(c.includes("weak-password"))return"পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।";if(c.includes("invalid-credential"))return"ইমেইল বা পাসওয়ার্ড সঠিক নয়।";if(c.includes("popup"))return"Google Login popup খোলা যায়নি। আবার চেষ্টা করো অথবা Email Login ব্যবহার করো।";return e?.message||"কাজটি সম্পন্ন হয়নি। আবার চেষ্টা করো।"}
+function setBusy(id,b){$(id).disabled=b}
+function userRef(uid){return doc(db,"users",uid)}
+function isAdmin(){return profile?.role==="admin"&&profile?.status==="approved"}
+function isApproved(){return profile?.status==="approved"&&(profile?.role==="admin"||profile?.role==="shopkeeper")}
+function currentShopId(){return profile?.shopId||""}
+function dateText(v){try{return v?.toDate?v.toDate().toLocaleString("bn-BD"):v?new Date(v).toLocaleString("bn-BD"):"—"}catch{return"—"}}
+function switchView(name){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===name));document.querySelectorAll("#appTabs .tab").forEach(x=>x.classList.toggle("active",x.dataset.view===name));if(name==="approvals")loadApprovals();if(name==="shops")loadShops();if(name==="bags")loadBags();if(name==="ledger")loadLedger();if(name==="overview")loadOverview()}
+document.querySelectorAll("#appTabs .tab").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));
+document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.goto)));
+function authUI(on){$("authSection").classList.toggle("hidden",on);$("appSection").classList.toggle("hidden",!on);$("signOutBtn").classList.toggle("hidden",!on)}
+async function register(){
+ const name=$("regName").value.trim(),phone=$("regPhone").value.trim(),shopName=$("regShop").value.trim(),address=$("regAddress").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value;
+ if(!name||!shopName||!address||!email||password.length<6){msg("authMessage","সব প্রয়োজনীয় তথ্য পূরণ করো; পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।","bad");return}
+ setBusy("registerBtn",true);
+ try{
+  const cred=await createUserWithEmailAndPassword(auth,email,password);await updateProfile(cred.user,{displayName:name});
+  await setDoc(userRef(cred.user.uid),{name,email:cred.user.email,phone,requestedShopName:shopName,requestedShopAddress:address,role:"shopkeeper",status:"pending",createdAt:serverTimestamp()});
+  msg("authMessage","আবেদন জমা হয়েছে। Admin অনুমোদনের পর Shopkeeper Dashboard ব্যবহার করতে পারবে।","good");
+ }catch(e){fail(e)}finally{setBusy("registerBtn",false)}
+}
+$("registerBtn").addEventListener("click",register);
+$("loginBtn").addEventListener("click",async()=>{setBusy("loginBtn",true);try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value)}catch(e){fail(e)}finally{setBusy("loginBtn",false)}});
+$("googleBtn").addEventListener("click",async()=>{
+ try{
+  setBusy("googleBtn",true);
+  const provider=new GoogleAuthProvider();
+  provider.setCustomParameters({prompt:"select_account"});
+  await signInWithRedirect(auth,provider);
+ }catch(e){
+  setBusy("googleBtn",false);
+  fail(e);
+ }
+});
+$("signOutBtn").addEventListener("click",async()=>{if(scanner)await stopScanner();await signOut(auth)});
+let googleRedirectCheck= getRedirectResult(auth).then(async result=>{
+ if(result?.user){
+  const snap=await getDoc(userRef(result.user.uid));
+  if(!snap.exists()){
+   await setDoc(userRef(result.user.uid),{
+    name:result.user.displayName||"Google User",
+    email:result.user.email,
+    role:"shopkeeper",
+    status:"pending",
+    createdAt:serverTimestamp()
+   });
+  }
+ }
+}).catch(e=>{
+ console.error("Google redirect result:",e);
+ showBootError(friendly(e));
+});
+onAuthStateChanged(auth,async user=>{
+ await googleRedirectCheck;
+ currentUser=user;profile=null;
+ if(!user){
+  console.info("Firebase auth state after redirect: no signed-in user.");
+ }else{
+  console.info("Firebase auth state: signed in",user.uid);
+ }
+ if(!user){authUI(false);$("topRole").textContent="Guest";return}
+ authUI(true);
+ try{const snap=await getDoc(userRef(user.uid));if(!snap.exists()){profile=null;$("welcomeTitle").textContent="প্রোফাইল পাওয়া যায়নি";$("dashboardArea").classList.add("hidden");$("pendingNotice").classList.remove("hidden");$("pendingNotice").textContent="তোমার User Profile Firestore-এ নেই। Admin-এর সহায়তা প্রয়োজন।";return}
+ profile=snap.data();$("topRole").textContent=profile.role||"user";$("welcomeTitle").textContent="স্বাগতম, "+(profile.name||user.displayName||"ব্যবহারকারী");$("welcomeMeta").textContent=(profile.email||user.email||"")+" • "+(profile.role||"")+" • "+(profile.status||"");
+ $("statusPill").textContent=profile.status||"unknown";$("statusPill").className="pill "+(profile.status==="approved"?"":"warn");
+ $("dashboardArea").classList.toggle("hidden",!isApproved());$("pendingNotice").classList.toggle("hidden",profile.status!=="pending");$("rejectedNotice").classList.toggle("hidden",profile.status!=="rejected");
+ document.querySelectorAll(".admin-only").forEach(x=>x.classList.toggle("hidden",!isAdmin()));
+ if(isApproved()){await refreshAll();switchView("overview")}else{$("profileSummary").textContent="অ্যাকাউন্টের অবস্থা: "+(profile.status||"অজানা")}
+ }catch(e){fail(e)}
+});
+async function refreshAll(){await Promise.all([loadShops(),loadBags(),loadLedger(),loadOverview(),loadSettings()])}
+async function loadOverview(){
+ try{
+  const b=await getDocs(collection(db,"bags"));bagsCache=b.docs.map(d=>({id:d.id,...d.data()}));
+  const tq=isAdmin()?query(collection(db,"transactions"),orderBy("createdAt","desc"),limit(100)):query(collection(db,"transactions"),where("shopId","==",currentShopId()),limit(100));const t=await getDocs(tq);txCache=t.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  const total=bagsCache.length,out=bagsCache.filter(x=>x.status==="with_customer").length,ready=bagsCache.filter(x=>x.status==="ready").length,deposit=bagsCache.filter(x=>x.status==="with_customer").reduce((s,x)=>s+Number(x.depositAmount||0),0);
+  $("statBags").textContent=bn(total);$("statOut").textContent=bn(out);$("statReady").textContent=bn(ready);$("statDeposit").textContent=money(deposit);
+  $("profileSummary").innerHTML=`<b>${esc(profile.name||"")}</b><br>Role: ${esc(profile.role)}<br>Status: ${esc(profile.status)}<br>Shop ID: ${esc(profile.shopId||"Admin / Not assigned")}`;
+  $("recentTransactions").innerHTML=txCache.slice(0,6).map(t=>`<div class="result"><b>${esc(t.type||"")}</b> • ${esc(t.bagId||"")} • ${money(t.amount||0)}<br><span class="muted">${esc(dateText(t.createdAt))}</span></div>`).join("")||"এখনো কোনো লেনদেন নেই।";
+ }catch(e){console.error(e)}
+}
+async function loadShops(){
+ try{
+  const snap=await getDocs(collection(db,"shops"));shopsCache=snap.docs.map(d=>({id:d.id,...d.data()}));
+  $("shopList").innerHTML=shopsCache.map(s=>`<div class="result"><b>${esc(s.name)}</b><br>${esc(s.address||"")}<br><span class="muted">${esc(s.phone||"")} • ${esc(s.status||"active")}</span></div>`).join("")||"কোনো দোকান নেই।";
+  $("newBagShop").innerHTML='<option value="">দোকান নির্বাচন</option>'+shopsCache.filter(s=>s.status!=="inactive").map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
+ }catch(e){console.error(e)}
+}
+$("createShopBtn").addEventListener("click",async()=>{
+ if(!isAdmin())return alert("শুধু Admin দোকান তৈরি করতে পারবেন।");
+ const name=$("shopName").value.trim(),address=$("shopAddress").value.trim(),phone=$("shopPhone").value.trim();if(!name||!address)return alert("দোকানের নাম ও ঠিকানা দাও।");
+ try{await addDoc(collection(db,"shops"),{name,address,phone,status:"active",createdAt:serverTimestamp(),createdBy:currentUser.uid});$("shopName").value=$("shopAddress").value=$("shopPhone").value="";await loadShops();alert("দোকান তৈরি হয়েছে।")}catch(e){fail(e)}
+});
+async function loadApprovals(){
+ if(!isAdmin())return;
+ try{const snap=await getDocs(query(collection(db,"users"),where("status","==","pending")));const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
+ $("approvalRows").innerHTML=rows.map(u=>`<tr><td><b>${esc(u.name||"")}</b><br>${esc(u.email||"")}<br>${esc(u.phone||"")}</td><td>${esc(u.requestedShopName||"")}<br>${esc(u.requestedShopAddress||"")}</td><td><span class="pill warn">Pending</span></td><td><select id="approveShop-${esc(u.id)}"><option value="">দোকান বাছাই</option>${shopsCache.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("")}</select><div class="actions"><button class="btn" data-approve="${esc(u.id)}">Approve</button><button class="btn danger" data-reject="${esc(u.id)}">Reject</button></div></td></tr>`).join("")||'<tr><td colspan="4">কোনো Pending আবেদন নেই।</td></tr>';
+ document.querySelectorAll("[data-approve]").forEach(b=>b.addEventListener("click",()=>approveUser(b.dataset.approve)));document.querySelectorAll("[data-reject]").forEach(b=>b.addEventListener("click",()=>rejectUser(b.dataset.reject)));
+ }catch(e){fail(e)}
+}
+async function approveUser(uid){const shopId=$("approveShop-"+uid)?.value;if(!shopId)return alert("প্রথমে দোকান নির্বাচন করো।");try{await runTransaction(db,async tr=>{const r=userRef(uid),s=await tr.get(r);if(!s.exists()||s.data().status!=="pending")throw Error("এই আবেদন আর Pending নেই।");tr.update(r,{status:"approved",shopId,approvedAt:serverTimestamp(),approvedBy:currentUser.uid})});await loadApprovals();alert("Shopkeeper অনুমোদিত হয়েছে।")}catch(e){fail(e)}}
+async function rejectUser(uid){if(!confirm("এই আবেদন Reject করবে?"))return;try{await runTransaction(db,async tr=>{const r=userRef(uid),s=await tr.get(r);if(!s.exists()||s.data().status!=="pending")throw Error("এই আবেদন আর Pending নেই।");tr.update(r,{status:"rejected",rejectedAt:serverTimestamp(),rejectedBy:currentUser.uid})});await loadApprovals()}catch(e){fail(e)}}
+async function loadBags(){
+ try{const snap=await getDocs(collection(db,"bags"));bagsCache=snap.docs.map(d=>({id:d.id,...d.data()}));$("bagRows").innerHTML=bagsCache.map(b=>`<tr><td><b>${esc(b.id)}</b></td><td>${esc(b.description||"Reusable bag")}</td><td><span class="pill ${b.status==="with_customer"?"warn":b.status==="repair"||b.status==="retired"?"red":""}">${esc(b.status||"ready")}</span></td><td>${esc(shopName(b.currentShopId))}</td><td><button class="btn secondary" data-qr="${esc(b.id)}">QR দেখুন</button></td></tr>`).join("")||'<tr><td colspan="5">কোনো ব্যাগ নিবন্ধিত নেই।</td></tr>';
+ document.querySelectorAll("[data-qr]").forEach(b=>b.addEventListener("click",()=>renderQrCard(b.dataset.qr)));
+ }catch(e){fail(e)}
+}
+function shopName(id){return shopsCache.find(s=>s.id===id)?.name||id||"—"}
+$("addBagBtn").addEventListener("click",async()=>{
+ if(!isAdmin())return alert("শুধু Admin ব্যাগ নিবন্ধন করতে পারবেন।");
+ const id=$("newBagId").value.trim().toUpperCase(),description=$("newBagType").value.trim(),shopId=$("newBagShop").value;if(!id||!shopId)return alert("Bag ID ও দোকান নির্বাচন করো।");
+ try{await setDoc(doc(db,"bags",id),{description:description||"Reusable bag",status:"ready",currentShopId:shopId,createdAt:serverTimestamp(),createdBy:currentUser.uid,depositAmount:0});$("newBagId").value=$("newBagType").value="";await loadBags();renderQrCard(id);alert("ব্যাগ নিবন্ধিত হয়েছে।")}catch(e){fail(e)}
+});
+function renderQrCard(id){const area=$("qrPrintArea");area.innerHTML="";const card=document.createElement("div");card.className="qr-card";card.innerHTML=`<b>${esc(id)}</b><div id="qr-${CSS.escape(id)}"></div><span class="small muted">Carry and Care</span>`;area.appendChild(card);new QRCode(card.querySelector("div"),{text:id,width:130,height:130});}
+$("printQrsBtn").addEventListener("click",()=>window.print());
+async function findBag(id){const snap=await getDoc(doc(db,"bags",id.trim().toUpperCase()));return snap.exists()?{id:snap.id,...snap.data()}:null}
+function bagHtml(b){return b?`<b>${esc(b.id)}</b><br>অবস্থা: ${esc(b.status)}<br>দোকান: ${esc(shopName(b.currentShopId))}<br>জামানত: ${money(b.depositAmount||0)}`:"এই Bag ID পাওয়া যায়নি।"}
+$("bagSearchBtn").addEventListener("click",async()=>{try{$("bagSearchResult").innerHTML=bagHtml(await findBag($("bagSearchId").value))}catch(e){fail(e)}});
+$("lookupBtn").addEventListener("click",async()=>{try{$("lookupResult").innerHTML=bagHtml(await findBag($("lookupId").value))}catch(e){fail(e)}});
+$("issueBagId").addEventListener("change",async()=>{try{const b=await findBag($("issueBagId").value);$("issueInfo").innerHTML=bagHtml(b);if(b)$("issueDeposit").value=depositDefault}catch(e){fail(e)}});
+$("returnBagId").addEventListener("change",async()=>{try{const b=await findBag($("returnBagId").value);$("returnInfo").innerHTML=bagHtml(b);if(b)$("returnRefund").value=b.depositAmount||0}catch(e){fail(e)}});
+function assertShopkeeper(){if(!isApproved()||profile.role!=="shopkeeper"||!currentShopId())throw Error("অনুমোদিত Shopkeeper এবং নির্ধারিত দোকান প্রয়োজন।")}
+async function issueBag(){
+ try{
+  assertShopkeeper();
+  const id=$("issueBagId").value.trim().toUpperCase(),amount=Number($("issueDeposit").value),bRef=doc(db,"bags",id);
+  if(!id||!Number.isFinite(amount)||amount<0)throw Error("সঠিক Bag ID ও Deposit amount দাও।");
+  // একটি নির্দিষ্ট Transaction ID একই atomic batch-এ bag ও transaction-এ লেখা হবে।
+  const txId="tx_"+crypto.randomUUID().replaceAll("-","");
+  const txRef=doc(db,"transactions",txId);
+  const customerName=$("issueCustomer").value.trim(),customerPhone=$("issuePhone").value.trim();
+  await runTransaction(db,async tr=>{
+   const bs=await tr.get(bRef);
+   if(!bs.exists())throw Error("ব্যাগ পাওয়া যায়নি।");
+   const b=bs.data();
+   if(b.status!=="ready")throw Error("ব্যাগ Ready অবস্থায় নেই।");
+   if(b.currentShopId!==currentShopId())throw Error("এই ব্যাগ তোমার দোকানে নেই।");
+   tr.update(bRef,{
+    status:"with_customer",depositAmount:amount,issuedAt:serverTimestamp(),
+    issuedBy:currentUser.uid,issuedAtShopId:currentShopId(),
+    customerName,customerPhone,lastTransactionId:txId
+   });
+   tr.set(txRef,{
+    transactionId:txId,type:"issue",bagId:id,amount,shopId:currentShopId(),
+    shopkeeperUid:currentUser.uid,customerName,customerPhone,
+    cashRecorded:true,createdAt:serverTimestamp(),createdBy:currentUser.uid
+   });
+  });
+  alert("ব্যাগ ইস্যু ও নগদ জামানতের হিসাব রেকর্ড হয়েছে।");
+  $("issueBagId").value=$("issueCustomer").value=$("issuePhone").value="";
+  await refreshAll();
+ }catch(e){fail(e)}
+}
+$("issueBtn").addEventListener("click",issueBag);
+async function returnBag(){
+ try{
+  assertShopkeeper();
+  const id=$("returnBagId").value.trim().toUpperCase(),amount=Number($("returnRefund").value),bRef=doc(db,"bags",id);
+  if(!id||!Number.isFinite(amount)||amount<0)throw Error("সঠিক Bag ID ও Refund amount দাও।");
+  const txId="tx_"+crypto.randomUUID().replaceAll("-","");
+  const txRef=doc(db,"transactions",txId);
+  await runTransaction(db,async tr=>{
+   const bs=await tr.get(bRef);
+   if(!bs.exists())throw Error("ব্যাগ পাওয়া যায়নি।");
+   const b=bs.data();
+   if(b.status!=="with_customer")throw Error("এই ব্যাগ বর্তমানে কোনো ক্রেতার কাছে নেই।");
+   if(amount!==Number(b.depositAmount||0))throw Error("Refund অবশ্যই মূল জামানতের সমান হতে হবে।");
+   tr.update(bRef,{
+    status:"ready",depositAmount:0,currentShopId:currentShopId(),
+    returnedAt:serverTimestamp(),returnedAtShopId:currentShopId(),
+    returnedBy:currentUser.uid,lastRefundAmount:amount,lastTransactionId:txId
+   });
+   tr.set(txRef,{
+    transactionId:txId,type:"refund",bagId:id,amount,shopId:currentShopId(),
+    shopkeeperUid:currentUser.uid,previousIssueShopId:b.issuedAtShopId||"",
+    cashRecorded:true,createdAt:serverTimestamp(),createdBy:currentUser.uid
+   });
+  });
+  alert("ব্যাগ ফেরত ও নগদ Refund-এর হিসাব রেকর্ড হয়েছে।");
+  $("returnBagId").value=$("returnRefund").value="";
+  await refreshAll();
+ }catch(e){fail(e)}
+}
+$("returnBtn").addEventListener("click",returnBag);
+async function loadLedger(){
+ try{const tq=isAdmin()?query(collection(db,"transactions"),orderBy("createdAt","desc"),limit(300)):query(collection(db,"transactions"),where("shopId","==",currentShopId()),limit(300));const snap=await getDocs(tq);txCache=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));const rows=txCache;
+ $("ledgerRows").innerHTML=rows.map(t=>`<tr><td>${esc(dateText(t.createdAt))}</td><td>${esc(t.type)}</td><td>${esc(t.bagId)}</td><td>${esc(shopName(t.shopId))}</td><td>${money(t.amount)}</td><td>${esc(t.shopkeeperUid||"")}</td></tr>`).join("")||'<tr><td colspan="6">কোনো লেনদেন নেই।</td></tr>';
+ }catch(e){fail(e)}
+}
+$("exportCsvBtn").addEventListener("click",()=>{const rows=txCache.filter(t=>isAdmin()||t.shopId===currentShopId());const data=[["date","type","bagId","shopId","amount","shopkeeperUid"],...rows.map(t=>[dateText(t.createdAt),t.type,t.bagId,t.shopId,t.amount,t.shopkeeperUid])];const csv=data.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download="carry-and-care-transactions.csv";a.click();URL.revokeObjectURL(a.href)});
+async function loadSettings(){if(!isAdmin())return;try{const s=await getDoc(doc(db,"settings","main"));if(s.exists())depositDefault=Number(s.data().depositAmount??50);$("depositSetting").value=depositDefault;$("issueDeposit").value=depositDefault}catch(e){console.error(e)}}
+$("saveSettingsBtn").addEventListener("click",async()=>{if(!isAdmin())return;const n=Number($("depositSetting").value);if(!Number.isFinite(n)||n<0)return alert("সঠিক Deposit amount দাও।");try{await setDoc(doc(db,"settings","main"),{depositAmount:n,updatedAt:serverTimestamp(),updatedBy:currentUser.uid},{merge:true});depositDefault=n;alert("সেটিংস সংরক্ষিত হয়েছে।")}catch(e){fail(e)}});
+async function stopScanner(){if(scanner){try{await scanner.stop();await scanner.clear()}catch(e){}scanner=null}$("startScan").disabled=false;$("stopScan").disabled=true}
+$("startScan").addEventListener("click",async()=>{if(!window.Html5Qrcode)return alert("QR scanner library লোড হয়নি।");try{scanner=new Html5Qrcode("reader");await scanner.start({facingMode:"environment"},{fps:10,qrbox:{width:220,height:220}},async text=>{await stopScanner();$("lookupId").value=text.trim();switchView("scan");$("lookupResult").innerHTML=bagHtml(await findBag(text.trim()))},()=>{});$("startScan").disabled=true;$("stopScan").disabled=false}catch(e){fail(e);await stopScanner()}});
+$("stopScan").addEventListener("click",stopScanner);
+ window.__CC_READY__=true;
+ if(bootStatus)bootStatus.remove();
+}catch(bootError){
+ console.error("Carry and Care startup failed:",bootError);
+ showBootError(bootError?.message||String(bootError));
+}
+</script>
+</body>
+</html>
