@@ -147,10 +147,22 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}.mute
 <footer>Carry and Care • Reusable Bag Return Network</footer>
 </main>
 
+<div id="ccBootStatus" role="status" style="position:sticky;top:0;z-index:99999;padding:10px 14px;background:#fff4cc;color:#573d00;border:1px solid #e6c96b;font:14px/1.5 system-ui,sans-serif;text-align:center">
+Carry and Care চালু হচ্ছে… ইন্টারনেট সংযোগ পরীক্ষা করা হচ্ছে।
+</div>
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signOut,updateProfile} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,addDoc,collection,getDocs,query,where,orderBy,limit,serverTimestamp,runTransaction,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+const bootStatus=document.getElementById("ccBootStatus");
+function showBootError(message){
+ if(bootStatus){bootStatus.style.background="#ffe1e1";bootStatus.style.color="#7a1010";bootStatus.style.borderColor="#d88";bootStatus.textContent="Carry and Care চালু হয়নি: "+message+" | পেজ Reload করে আবার চেষ্টা করো।";}
+}
+window.addEventListener("error",e=>showBootError(e.message||"JavaScript error"));
+window.addEventListener("unhandledrejection",e=>showBootError(e.reason?.message||String(e.reason||"Promise error")));
+try{
+ const [{initializeApp},{getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signOut,updateProfile},{getFirestore,doc,getDoc,setDoc,addDoc,collection,getDocs,query,where,orderBy,limit,serverTimestamp,runTransaction,writeBatch}]=await Promise.all([
+  import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js"),
+  import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js"),
+  import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js")
+ ]);
 
 const firebaseConfig={
  apiKey:"AIzaSyBAoTNs-9l9_sEUyIz2o3dTMQU5L9qzvA0",
@@ -180,12 +192,4 @@ function dateText(v){try{return v?.toDate?v.toDate().toLocaleString("bn-BD"):v?n
 function switchView(name){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===name));document.querySelectorAll("#appTabs .tab").forEach(x=>x.classList.toggle("active",x.dataset.view===name));if(name==="approvals")loadApprovals();if(name==="shops")loadShops();if(name==="bags")loadBags();if(name==="ledger")loadLedger();if(name==="overview")loadOverview()}
 document.querySelectorAll("#appTabs .tab").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));
 document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.goto)));
-function authUI(on){$("authSection").classList.toggle("hidden",on);$("appSection").classList.toggle("hidden",!on);$("signOutBtn").classList.toggle("hidden",!on)}
-async function register(){
- const name=$("regName").value.trim(),phone=$("regPhone").value.trim(),shopName=$("regShop").value.trim(),address=$("regAddress").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value;
- if(!name||!shopName||!address||!email||password.length<6){msg("authMessage","সব প্রয়োজনীয় তথ্য পূরণ করো; পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।","bad");return}
- setBusy("registerBtn",true);
- try{
-  const cred=await createUserWithEmailAndPassword(auth,email,password);await updateProfile(cred.user,{displayName:name});
-  await setDoc(userRef(cred.user.uid),{name,email:cred.user.email,phone,requestedShopName:shopName,requestedShopAddress:address,role:"shopkeeper",status:"pending",createdAt:serverTimestamp()});
-  msg("auth
+function authUI(on){$("authSection").classList.toggle("hidden",on);$("appSection").classList.
