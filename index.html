@@ -182,7 +182,15 @@ const msg=(id,text,kind="")=>{const el=$(id);el.textContent=text;el.className="n
 const hide=id=>$(id).classList.add("hidden");
 const show=id=>$(id).classList.remove("hidden");
 const fail=e=>{console.error(e);alert(friendly(e))};
-function friendly(e){const c=e?.code||"";if(c.includes("permission-denied"))return"Firebase permission denied. Firestore Rules এখনো এই কাজের অনুমতি দেয়নি।";if(c.includes("email-already-in-use"))return"এই ইমেইলে আগে থেকেই অ্যাকাউন্ট আছে।";if(c.includes("weak-password"))return"পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।";if(c.includes("invalid-credential"))return"ইমেইল বা পাসওয়ার্ড সঠিক নয়।";if(c.includes("popup"))return"Google Login popup খোলা যায়নি। আবার চেষ্টা করো অথবা Email Login ব্যবহার করো।";return e?.message||"কাজটি সম্পন্ন হয়নি। আবার চেষ্টা করো।"}
+function friendly(e){
+ const c=e?.code||"";
+ if(c.includes("permission-denied"))return "Firebase permission denied. Firestore Rules এখনো এই কাজের অনুমতি দেয়নি।";
+ if(c.includes("email-already-in-use"))return "এই ইমেইলে আগে থেকেই অ্যাকাউন্ট আছে।";
+ if(c.includes("weak-password"))return "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।";
+ if(c.includes("invalid-credential"))return "ইমেইল বা পাসওয়ার্ড সঠিক নয়।";
+ if(c.includes("popup"))return "Google Login popup খোলা যায়নি। আবার চেষ্টা করো অথবা Email Login ব্যবহার করো।";
+ return e?.message||"কাজটি সম্পন্ন হয়নি। আবার চেষ্টা করো।";
+}
 function setBusy(id,b){$(id).disabled=b}
 function userRef(uid){return doc(db,"users",uid)}
 function isAdmin(){return profile?.role==="admin"&&profile?.status==="approved"}
